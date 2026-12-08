@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "R₁ = 2 and R₂ = 3 give the initial path when n ≥ 3, its single edge when n = 2, and its isolated first vertex when n = 1.",
+      "clause": "finite-linear-jaco-graph",
+      "conclusion": "The right endpoint is i plus the unused portion of the degree budget. Inducing on the first n labels truncates the new edges at n and implements steps (a) through (c).",
+      "definitions": "The interval subtype indexes the vertices. The endpoint array starts at a dummy zero and appends precisely one endpoint at each step. Adjacency compares the larger label with the endpoint of the smaller one.",
+      "dependencies": "The construction is on printed pages 2 and 3. The target uses Mathlib finite sets, arrays and SimpleGraph.",
+      "hypotheses": "At step i, the earlier neighbors have labels j with 1 ≤ j < i and i ≤ R_j. Their count is at most i − 1, so the natural subtraction agrees with the integer degree budget.",
+      "nonvacuity": "The construction produces a concrete finite graph for every positive n. It independently reproduces all 32 rows of Table 1 column 5.",
+      "quantifiers": "There is one finite graph for every positive order. Its positive labels run from 1 through n.",
+      "scope_and_credit": "The object is the simple undirected underlying graph of the linear Jaco family used by Johan Kok in the fixed v1 preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order one the sole vertex has degree zero and is the sole maximizer. At order two both vertices have degree one.",
+      "clause": "ordinary-maximum-degree-labels",
+      "conclusion": "Equality with the singleton {i} means exactly that v_i alone has maximum ordinary degree.",
+      "definitions": "SimpleGraph.degree counts all incident edges. The filter selects every maximizing vertex and the embedding projects it to its label.",
+      "dependencies": "The definition of the Δ-set precedes Table 1 on printed page 3. Column 5 lists its members.",
+      "hypotheses": "Each n that occurs in the target satisfies n ≥ i ≥ 1.",
+      "nonvacuity": "Table 1 has singleton and tied cases. It gives D₃ = {2} and D₄ = {2,3}.",
+      "quantifiers": "All vertices of J_n(x) are tested within their own finite graph.",
+      "scope_and_credit": "Conjecture 2.5 classifies graph orders by the size of this set. Conjecture 2.6 quantifies over all orders containing a fixed vertex label.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At t = 1 the floor is 2 and a(1) = 1. The witness n = 1 for label 1 rules out that label from the left-hand set.",
+      "clause": "label-quantifiers-and-shifted-beatty-value",
+      "conclusion": "The biconditional gives the equality of the excluded-label set and the prescribed tail of A003622.",
+      "definitions": "sequenceValue uses the integer floor of t times the square of (1 + √5)/2, followed by subtraction of one. The cast of i to ℤ allows direct comparison with this value.",
+      "dependencies": "Conjecture 2.6, its preceding paragraph and Table 1 column 5 identify the exclusions. OEIS A003622 specifies its offset and terms.",
+      "hypotheses": "Orders start at the first graph containing v_i. The term index starts at two as stated in the conjecture.",
+      "nonvacuity": "The pair n = 3, i = 2 exhibits a singleton. The right-hand sequence begins with 4 at t = 2 and its tail is increasing.",
+      "quantifiers": "For each positive i, every finite order n ≥ i is tested on the left. On the right some integer index t ≥ 2 must produce i. The positive integer ranges agree with the bounded natural number ranges.",
+      "scope_and_credit": "Kok distinguishes the vertex subscript i from the graph order n on printed page 4. Conjecture 2.3 uses the same sequence to classify positive degree values by their multiplicity across orders.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first graph in the family is J₄(x). Its Δ-set is {2,3} and its distinguished label is 4.",
+      "clause": "realizing-family",
+      "conclusion": "Each selected graph realizes its term with Δ-set different from the singleton of that label. The construction gives one indexed family for the whole tail.",
+      "definitions": "For the chosen J_{a(t)}(x), the represented parameter is the distinguished label a(t), which also equals the graph order.",
+      "dependencies": "The definition of p-graphical is on printed page 2. The paragraph immediately following Conjecture 2.6 states the consequence.",
+      "hypotheses": "The chosen term is positive since t ≥ 2 and φ² > 2. It therefore supplies both a valid order and a label present in that graph.",
+      "nonvacuity": "Because φ² > 2, consecutive floor values strictly increase. The graph orders are pairwise distinct.",
+      "quantifiers": "For each term t ≥ 2, set i to a(t) and instantiate the universal condition at n = i.",
+      "scope_and_credit": "Kok states the family realization as a consequence. The exhibited choice follows from the universal exclusion at the label of each term.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "dacdb70f1e990275f6b276956665a352e22ae011fe57c23115bae4c4951c8efe",
+  "repository": "lean4human/L4H-20261208-093415-2463-KokJacoExcludedMaximumVertexLabels",
+  "reviewer_operation": "site-review-ZPP_vvvvc1MaY4tEq2r8QA_Km6qTx0lV0I6Y4OVuLxg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section 2 defines and tabulates the simple undirected graphs. The count of smaller neighbors fixes how many consecutive larger neighbors may be added at each step, and gives the endpoint recurrence by induction. Table 1 column 5 and the immediately preceding paragraph assign exclusion to labels that never form the singleton Δ-set. Restricting to orders containing the label is equivalent because absent labels cannot be the singleton. The paper uses the same letter for both the label and the sequence index. Giving the index its own variable makes the original classification explicit. The artificial term 1 is excluded as specified and Table 1 gives the witnessing J₁(x). For each term a(t) the universal exclusion at n = a(t) gives the stated family. This accounts for the complete Conjecture 2.6 as posed by Kok in 2025.",
+  "source_digest": "de45e8dc5714849199005fa3e6a5139b9a8dd54b2fd6d752d84545e5fa4ebdb0",
+  "target_id": "proposition"
+}
