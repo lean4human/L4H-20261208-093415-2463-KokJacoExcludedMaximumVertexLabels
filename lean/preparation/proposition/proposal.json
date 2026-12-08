@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Define the right endpoints recursively by $R_i=2i-\\left|\\{j:1\\le j<i,\\ i\\le R_j\\}\\right|$ for all $i\\ge 1$. For $1\\le i<j\\le n$, join $v_i$ and $v_j$ exactly when $j\\le R_i$.",
+      "id": "finite-linear-jaco-graph",
+      "lean_fragment": "let indegree := ((Finset.range i).filter fun j => 1 ≤ j ∧ i ≤ table[j]!).card\n  table.push (2 * i - indegree)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $D_n$ for the set of labels of vertices with maximum ordinary degree in $J_n(x)$.",
+      "id": "ordinary-maximum-degree-labels",
+      "lean_fragment": "(Finset.univ.filter fun v : Vertex n => (graph n).degree v = (graph n).maxDegree).map\n    (Function.Embedding.subtype _)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\{i\\in\\mathbb{Z}_{\\ge 1}:\\ \\forall n\\ge i,\\ D_n\\ne\\{i\\}\\}=\\{a(t):t\\in\\mathbb{Z},\\ t\\ge 2\\}.",
+      "id": "label-quantifiers-and-shifted-beatty-value",
+      "lean_fragment": "∀ i : ℕ, 1 ≤ i →\n    ((∀ n : ℕ, i ≤ n → KokJacoExcluded.maximumLabels n ≠ {i}) ↔\n      ∃ t : ℕ, 2 ≤ t ∧ (i : ℤ) = KokJacoExcluded.sequenceValue t)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For the stated $p$-graphical consequence, one may take the graphs $J_{a(t)}(x)$ for $t\\ge 2$, with the distinguished label $i=a(t)$ in each graph.",
+      "id": "realizing-family",
+      "lean_fragment": "((∀ n : ℕ, i ≤ n → KokJacoExcluded.maximumLabels n ≠ {i}) ↔\n      ∃ t : ℕ, 2 ≤ t ∧ (i : ℤ) = KokJacoExcluded.sequenceValue t)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-de89de4448ba94c9bea33f41e35881e6cfc8f174",
+  "reading": {
+    "en": {
+      "contribution": "The target gives the excluded-label classification over all finite linear Jaco graphs. The p-graphical consequence follows by selecting the graph whose order equals each term in the tail.",
+      "credit": "Johan Kok posed Conjecture 2.6 on printed page 6 of arXiv:2507.16500v1, released 22 July 2025. TrureTuring supplies the pinned singleton, endpoint and degree theorems used in the later Lean derivation, which also uses Mathlib’s Beatty theorem.",
+      "motivation": "Table 1 lists which labels are the sole maximum-degree vertex at the tabulated graph orders. The conjecture connects the missing labels to the Wythoff compound sequence AA.",
+      "statement": "For each $n\\ge 1$, let $J_n(x)$ be the simple undirected linear Jaco graph on $v_1,\\ldots,v_n$. Define the right endpoints recursively by $R_i=2i-\\left|\\{j:1\\le j<i,\\ i\\le R_j\\}\\right|$ for all $i\\ge 1$. For $1\\le i<j\\le n$, join $v_i$ and $v_j$ exactly when $j\\le R_i$. This is the consecutive-edge construction with degree budget $i$ at step $i$. Write $D_n$ for the set of labels of vertices with maximum ordinary degree in $J_n(x)$.\n\nLet $\\phi=(1+\\sqrt{5})/2$ and $a(t)=\\lfloor t\\phi^2\\rfloor-1$ for integers $t\\ge 1$. Is the following equality true?\n\n$$\n\\{i\\in\\mathbb{Z}_{\\ge 1}:\\ \\forall n\\ge i,\\ D_n\\ne\\{i\\}\\}=\\{a(t):t\\in\\mathbb{Z},\\ t\\ge 2\\}.\n$$\n\nThe index $i$ labels a vertex and $n$ is a graph order. The term $a(1)=1$ was inserted for comparison with OEIS A003622. At order one, $D_1=\\{1\\}$. For the stated $p$-graphical consequence, one may take the graphs $J_{a(t)}(x)$ for $t\\ge 2$, with the distinguished label $i=a(t)$ in each graph.",
+      "title": "Kok’s Conjecture 2.6 on labels excluded as unique maximum-degree vertices of linear Jaco graphs"
+    },
+    "zh": {
+      "contribution": "目标在所有有限线性 Jaco 图上刻画被排除的编号。取各尾项为图阶，即得原文所述的 p-graphical 实现族。",
+      "credit": "Johan Kok 于 2025 年 7 月 22 日在 arXiv:2507.16500v1 印刷页第 6 页提出猜想 2.6。后续 Lean 推导使用固定 TrureTuring 提交中关于单点、右端点和度数的定理，以及 Mathlib 的 Beatty 定理。",
+      "motivation": "表 1 列出各图阶的最大度顶点集。猜想把从未单独成为最大度顶点的编号与 Wythoff 复合数列 AA 联系起来。",
+      "statement": "对每个 $n\\ge 1$，令 $J_n(x)$ 为顶点为 $v_1,\\ldots,v_n$ 的简单无向线性 Jaco 图。对每个 $i\\ge 1$ 递推定义右端点 $R_i=2i-\\left|\\{j:1\\le j<i,\\ i\\le R_j\\}\\right|$。若 $1\\le i<j\\le n$，则在 $v_i$ 和 $v_j$ 之间连边当且仅当 $j\\le R_i$。这个递推对应于原文按编号顺序为 $v_i$ 添加连续的通往较大编号顶点的边，使该步的度数至多为 $i$ 的构造。记 $D_n$ 为 $J_n(x)$ 中无向度数达到最大值的顶点编号集合。\n\n设 $\\phi=(1+\\sqrt{5})/2$，对整数 $t\\ge 1$ 令 $a(t)=\\lfloor t\\phi^2\\rfloor-1$。下列等式是否成立？\n\n$$\n\\{i\\in\\mathbb{Z}_{\\ge 1}:\\ \\forall n\\ge i,\\ D_n\\ne\\{i\\}\\}=\\{a(t):t\\in\\mathbb{Z},\\ t\\ge 2\\}.\n$$\n\n$i$ 是顶点编号，$n$ 是图的阶。$a(1)=1$ 是作者为比对 OEIS A003622 而补入的首项。一阶图满足 $D_1=\\{1\\}$。对于原文的 $p$-graphical 推论，可取 $t\\ge 2$ 的图 $J_{a(t)}(x)$，在每张图中指定编号 $i=a(t)$。",
+      "title": "Kok 猜想 2.6 关于线性 Jaco 图中不能成为唯一最大度顶点的编号"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-093415-2463-KokJacoExcludedMaximumVertexLabels",
+  "review_scope": {
+    "boundary_cases": "The one-vertex graph has D₁ = {1}. The full sequence starts with a(1) = 1 and the conjecture starts with a(2) = 4. The restriction n ≥ i ensures that the vertex is present.",
+    "correspondence": {
+      "conclusion": "For every label, exclusion at every containing graph order is equivalent to occurrence in the specified sequence tail.",
+      "correspondence": "The recurrence uses the earlier-neighbor count, so the Lean graph realizes the original degree budget and the finite truncation. The vertex filter is the original Δ-set. The bounded natural variables represent the original integer ranges and the floor is integer-valued.",
+      "definitions": "The finite graph is the ordered consecutive-edge construction on labels 1 through n. Its ordinary maximum-degree label set is D_n. The sequence is floor(t φ²) − 1.",
+      "hypotheses": "The label is positive, the graph contains it, and the sequence index is at least two.",
+      "reviewer": "site-review-ZPP_vvvvc1MaY4tEq2r8QA_Km6qTx0lV0I6Y4OVuLxg",
+      "scope": "Conjecture 2.6 classifies labels across all finite orders, and its family realization follows by taking n = i. Conjectures 2.2 through 2.5 and the domination questions address separate properties.",
+      "source_statement": "Conjecture 2.6 and its adjacent paragraphs on printed page 6 of arXiv:2507.16500v1 identify the labels that never give a singleton Δ-set and give their shifted upper Wythoff formula from index two."
+    },
+    "dependencies": "The fixed paper supplies the construction, the Jaconian set and the conjecture. OEIS A003622 confirms the indexing. The frozen target uses Mathlib SimpleGraph and GoldenRatio. The subsequent Lean derivation uses pinned TrureTuring results and Rayleigh’s theorem.",
+    "domains": "Positive natural labels and graph orders, a natural term index at least two and an integer-valued floor of a real expression.",
+    "nonvacuity": "The finite graphs exist at every order. D₃ = {2} gives an included singleton label. Taking n = a(t) gives an explicit candidate family for the p-graphical consequence of the classification.",
+    "preparer": "site-publication-de89de4448ba94c9bea33f41e35881e6cfc8f174",
+    "reviewer": "site-review-ZPP_vvvvc1MaY4tEq2r8QA_Km6qTx0lV0I6Y4OVuLxg",
+    "source_sha256": "de45e8dc5714849199005fa3e6a5139b9a8dd54b2fd6d752d84545e5fa4ebdb0",
+    "target_digest": "340c88f33aae147b513828844218b75629e41f09fa742ad7bc02e07c85a690f9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Johan Kok"
+    ],
+    "locator": "§2, Conjecture 2.6 and the preceding paragraph, printed p. 6. Construction (a)–(c) on pp. 2–3, Table 1 column 5 on pp. 3–4, and the paragraph distinguishing i from n on p. 4.",
+    "path": "README.md",
+    "prior_credit": "Johan Kok posed this conjecture in 2025. The pinned TrureTuring JacoMaximumSet.result gives the singleton criterion for every graph order, and JacoMaximumDegree.degree_formula and JacoEndpointBeatty.endpoint_eq_beatty give the degree and endpoint identities used to adapt it to the vertex-label classification. The adapter uses Mathlib’s formalization of Beatty’s theorem.\n\nJohan Kok 于 2025 年提出此猜想。固定版 TrureTuring 的 JacoMaximumSet.result 给出逐阶的单点判据，JacoMaximumDegree.degree_formula 和 JacoEndpointBeatty.endpoint_eq_beatty 给出适配所需的度数及右端点恒等式。适配证明借助 Mathlib 中的 Beatty 定理得到编号分类。",
+    "revision": "de89de4448ba94c9bea33f41e35881e6cfc8f174",
+    "sha256": "de45e8dc5714849199005fa3e6a5139b9a8dd54b2fd6d752d84545e5fa4ebdb0"
+  },
+  "source_digest": "de45e8dc5714849199005fa3e6a5139b9a8dd54b2fd6d752d84545e5fa4ebdb0",
+  "sources": {
+    "README.md": {
+      "sha256": "de45e8dc5714849199005fa3e6a5139b9a8dd54b2fd6d752d84545e5fa4ebdb0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.DegreeSum\nimport Mathlib.NumberTheory.Real.GoldenRatio\n\n/- The recurrence and labeled graph follow TrureTuring's\n   JacoExponentialDominationRefutation and JacoDomPathDiameterRefutation\n   (Apache-2.0), revision 319003fd4fb142c40fd66dcc33ac1295944461b1. -/\n\n/-- Append the right endpoint of vertex `i`, spending its remaining degree\nbudget on consecutive larger labels. The entry at zero is a dummy. -/\ndef KokJacoExcluded.extendEndpoints (table : Array ℕ) (i : ℕ) : Array ℕ :=\n  let indegree := ((Finset.range i).filter fun j => 1 ≤ j ∧ i ≤ table[j]!).card\n  table.push (2 * i - indegree)\n\ndef KokJacoExcluded.endpointTable : ℕ → Array ℕ\n  | 0 => [0].toArray\n  | i + 1 => extendEndpoints (endpointTable i) (i + 1)\n\ndef KokJacoExcluded.rightEndpoint (i : ℕ) : ℕ :=\n  (endpointTable i).back!\n\ndef KokJacoExcluded.adjacent (i j : ℕ) : Prop :=\n  (i < j ∧ j ≤ rightEndpoint i) ∨ (j < i ∧ i ≤ rightEndpoint j)\n\nabbrev KokJacoExcluded.Vertex (n : ℕ) := ↑(Finset.Icc 1 n)\n\n/-- The simple undirected graph on the positive labels through `n`. -/\ndef KokJacoExcluded.graph (n : ℕ) : SimpleGraph (Vertex n) where\n  Adj a b := adjacent a.1 b.1\n  symm := ⟨by\n    intro a b h\n    exact h.elim Or.inr Or.inl⟩\n  loopless := ⟨by\n    intro a h\n    exact h.elim (fun he => (lt_irrefl _ he.1)) (fun he => (lt_irrefl _ he.1))⟩\n\nprivate instance (n : ℕ) : DecidableRel (KokJacoExcluded.graph n).Adj := by\n  intro a b\n  simp only [KokJacoExcluded.graph, KokJacoExcluded.adjacent]\n  infer_instance\n\n/-- Labels of vertices of maximum ordinary degree in the graph of order `n`. -/\nnoncomputable def KokJacoExcluded.maximumLabels (n : ℕ) : Finset ℕ :=\n  (Finset.univ.filter fun v : Vertex n => (graph n).degree v = (graph n).maxDegree).map\n    (Function.Embedding.subtype _)\n\n/-- OEIS A003622, whose first term at index one is omitted in the conjecture. -/\nnoncomputable def KokJacoExcluded.sequenceValue (t : ℕ) : ℤ :=\n  ⌊(t : ℝ) * Real.goldenRatio ^ 2⌋ - 1\n\n/-- Kok, arXiv:2507.16500v1, Conjecture 2.6, with the quantifier from the\ndiscussion of Table 1 and the artificial first term removed. -/\ndef wishpool_target_prop : Prop :=\n  ∀ i : ℕ, 1 ≤ i →\n    ((∀ n : ℕ, i ≤ n → KokJacoExcluded.maximumLabels n ≠ {i}) ↔\n      ∃ t : ℕ, 2 ≤ t ∧ (i : ℤ) = KokJacoExcluded.sequenceValue t)\n",
+    "state": "preparing",
+    "target_digest": "340c88f33aae147b513828844218b75629e41f09fa742ad7bc02e07c85a690f9"
+  },
+  "target_id": "proposition"
+}
