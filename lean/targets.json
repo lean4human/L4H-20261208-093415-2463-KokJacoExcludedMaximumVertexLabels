@@ -24,6 +24,30 @@
           "value": "该分类确定哪些编号能在有限线性 Jaco 图族中成为唯一最大度顶点，并将编号分类与互补 Beatty 数列联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "The one-vertex graph has D₁ = {1}. The full sequence starts with a(1) = 1 and the conjecture starts with a(2) = 4. The restriction n ≥ i ensures that the vertex is present.",
+        "correspondence": {
+          "conclusion": "For every label, exclusion at every containing graph order is equivalent to occurrence in the specified sequence tail.",
+          "correspondence": "The recurrence uses the earlier-neighbor count, so the Lean graph realizes the original degree budget and the finite truncation. The vertex filter is the original Δ-set. The bounded natural variables represent the original integer ranges and the floor is integer-valued.",
+          "definitions": "The finite graph is the ordered consecutive-edge construction on labels 1 through n. Its ordinary maximum-degree label set is D_n. The sequence is floor(t φ²) − 1.",
+          "hypotheses": "The label is positive, the graph contains it, and the sequence index is at least two.",
+          "reviewer": "site-review-ZPP_vvvvc1MaY4tEq2r8QA_Km6qTx0lV0I6Y4OVuLxg",
+          "scope": "Conjecture 2.6 classifies labels across all finite orders, and its family realization follows by taking n = i. Conjectures 2.2 through 2.5 and the domination questions address separate properties.",
+          "source_statement": "Conjecture 2.6 and its adjacent paragraphs on printed page 6 of arXiv:2507.16500v1 identify the labels that never give a singleton Δ-set and give their shifted upper Wythoff formula from index two."
+        },
+        "dependencies": "The fixed paper supplies the construction, the Jaconian set and the conjecture. OEIS A003622 confirms the indexing. The frozen target uses Mathlib SimpleGraph and GoldenRatio. The subsequent Lean derivation uses pinned TrureTuring results and Rayleigh’s theorem.",
+        "domains": "Positive natural labels and graph orders, a natural term index at least two and an integer-valued floor of a real expression.",
+        "evidence": {
+          "audit_sha256": "b07c2867239b815ab8dd0544ab3ab3b9b67840665673aed2ba0da9c5c4ea7d20",
+          "owner_pull_request": 1,
+          "proposal_sha256": "dacdb70f1e990275f6b276956665a352e22ae011fe57c23115bae4c4951c8efe"
+        },
+        "nonvacuity": "The finite graphs exist at every order. D₃ = {2} gives an included singleton label. Taking n = a(t) gives an explicit candidate family for the p-graphical consequence of the classification.",
+        "preparer": "site-publication-de89de4448ba94c9bea33f41e35881e6cfc8f174",
+        "reviewer": "site-review-ZPP_vvvvc1MaY4tEq2r8QA_Km6qTx0lV0I6Y4OVuLxg",
+        "source_sha256": "de45e8dc5714849199005fa3e6a5139b9a8dd54b2fd6d752d84545e5fa4ebdb0",
+        "target_digest": "340c88f33aae147b513828844218b75629e41f09fa742ad7bc02e07c85a690f9"
+      },
       "source": {
         "authors": [
           "Johan Kok"
@@ -34,7 +58,7 @@
         "revision": "de89de4448ba94c9bea33f41e35881e6cfc8f174",
         "sha256": "de45e8dc5714849199005fa3e6a5139b9a8dd54b2fd6d752d84545e5fa4ebdb0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "340c88f33aae147b513828844218b75629e41f09fa742ad7bc02e07c85a690f9"
     }
   }
